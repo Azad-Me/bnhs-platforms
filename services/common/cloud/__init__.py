@@ -1,4 +1,3 @@
-from .resource import CloudResource
-from .s3 import S3Resource
+from .storage import CloudStorage
 
-__all__ = ["CloudResource", "S3Resource"]
+__all__ = ["CloudStorage"]

@@ -5,18 +5,18 @@ import os
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .....common.cloud import S3Resource
-from .....common.constant.access_level_enum import AccessLevel
-from .....common.constant.qc_state_enum import QCState
-from .....common.db.dependencies import get_db_session
-from .....common.models import User
-from .....common.responses import (
+from services.common.cloud import CloudStorage
+from services.common.constant.access_level_enum import AccessLevel
+from services.common.constant.qc_state_enum import QCState
+from services.common.db.dependencies import get_db_session
+from services.common.models import User
+from services.common.responses import (
     API_ERROR_RESPONSES,
     ApiExceptionRule,
     ApiResponse,
     handle_api_exceptions,
 )
-from .....user_management.router import get_current_user, require_role
+from services.user_management.router import get_current_user, require_role
 from ..pages.schemas import QCPageRead
 from .schemas import (
     PageRevisionRead,
@@ -89,7 +89,7 @@ async def create_page_revision(
     session: AsyncSession = Depends(get_db_session),
     user: User = Depends(get_current_user),
 ) -> ApiResponse[PageRevisionRead]:
-    s3_resource = S3Resource()
+    s3_resource = CloudStorage()
     try:
         result = await save_page_revision(
             session,
@@ -159,7 +159,7 @@ async def read_page_revision_content(
     session: AsyncSession = Depends(get_db_session),
     user: User = Depends(get_current_user),
 ) -> ApiResponse[RevisionDocumentRead]:
-    s3_resource = S3Resource()
+    s3_resource = CloudStorage()
     try:
         result = await read_page_revision(
             session,
@@ -201,7 +201,7 @@ async def compare_page_revision(
     session: AsyncSession = Depends(get_db_session),
     user: User = Depends(get_current_user),
 ) -> ApiResponse[RevisionComparisonRead]:
-    s3_resource = S3Resource()
+    s3_resource = CloudStorage()
     try:
         result = await compare_page_revisions(
             session,

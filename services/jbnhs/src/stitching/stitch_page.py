@@ -9,11 +9,11 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ....common.cloud import S3Resource
-from ....common.constant import QCState, StitchTextMode
-from ....common.db.config import DatabaseSettings
-from ....common.db.pool import DataBaseConnectionPool
-from ....common.models import ApprovedPage, Page, Revision
+from services.common.cloud import CloudStorage
+from services.common.constant import QCState, StitchTextMode
+from services.common.db.config import DatabaseSettings
+from services.common.db.pool import DataBaseConnectionPool
+from services.common.models import ApprovedPage, Page, Revision
 from .stitch import render_approved_page_to_path
 
 
@@ -74,7 +74,7 @@ async def _run(
     finally:
         await pool.close()
 
-    s3_resource = S3Resource()
+    s3_resource = CloudStorage()
     try:
         bucket = os.environ.get("S3_BUCKET", "bnhs-jbnhs-archive")
         output = await asyncio.to_thread(

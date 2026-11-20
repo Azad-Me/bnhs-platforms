@@ -5,11 +5,11 @@ import os
 from fastapi import APIRouter, Body, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ....common.cloud import S3Resource
-from ....common.constant.access_level_enum import AccessLevel
-from ....common.db.dependencies import get_db_session
-from ....common.models import User
-from ....common.responses import (
+from services.common.cloud import CloudStorage
+from services.common.constant.access_level_enum import AccessLevel
+from services.common.db.dependencies import get_db_session
+from services.common.models import User
+from services.common.responses import (
     API_ERROR_RESPONSES,
     ApiExceptionRule,
     ApiResponse,
@@ -59,7 +59,7 @@ async def stitch_issue_pdf(
     request: StitchIssueRequest | None = Body(default=None),
     session: AsyncSession = Depends(get_db_session),
 ) -> ApiResponse[StitchIssueRead]:
-    s3_resource = S3Resource()
+    s3_resource = CloudStorage()
     try:
         result = await stitch_issue(
             session,

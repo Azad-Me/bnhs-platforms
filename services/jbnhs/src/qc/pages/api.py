@@ -5,7 +5,7 @@ import os
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .....common.cloud import S3Resource
+from .....common.cloud import CloudStorage
 from .....common.constant.access_level_enum import AccessLevel
 from .....common.constant.qc_state_enum import QCState
 from .....common.db.dependencies import get_db_session
@@ -37,7 +37,7 @@ async def read_qc_page(
     session: AsyncSession = Depends(get_db_session),
     user: User = Depends(get_current_user),
 ) -> ApiResponse[QCPageRead]:
-    s3_resource = S3Resource()
+    storage_resource = CloudStorage()
     try:
         page = await get_qc_page(
             session,
@@ -48,7 +48,7 @@ async def read_qc_page(
                 if user.level.strip().casefold() == AccessLevel.QC_USER.value
                 else None
             ),
-            s3_client=s3_resource.client,
+            s3_client=storage_resource.client,
             bucket=os.environ.get("S3_BUCKET", "bnhs-jbnhs-archive"),
         )
         if user.level.strip().casefold() == AccessLevel.QC_USER.value:
@@ -64,4 +64,4 @@ async def read_qc_page(
                 )
         return ApiResponse.success(page)
     finally:
-        s3_resource.close()
+        storage_resource.close()

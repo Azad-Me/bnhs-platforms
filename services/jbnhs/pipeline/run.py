@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import os
 
-from ...common.cloud import S3Resource
+from ...common.cloud import CloudStorage
 from ...common.db import DataBaseConnectionPool
 from .ingest import BatchIngestionError, IngestionResult, ingest_all_s3_pdfs
 
@@ -29,7 +29,7 @@ async def run_pipeline() -> None:
     if not 0 <= confidence_threshold <= 1:
         raise ValueError("OCR_CONFIDENCE_THRESHOLD must be between 0 and 1.")
 
-    s3_resource = S3Resource(region_name=region)
+    s3_resource = CloudStorage()
     pool = DataBaseConnectionPool()
     try:
         print(
