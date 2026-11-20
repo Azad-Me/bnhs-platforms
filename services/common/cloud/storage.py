@@ -1,4 +1,4 @@
-from aws_r.s3 import S3Resource
+from .aws_r.s3 import S3Resource
 
 class CloudStorage(S3Resource):
 
