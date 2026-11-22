@@ -3,7 +3,7 @@ from __future__ import annotations
 from sqlalchemy import case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ....common.constant.qc_state_enum import QCState
+from ....common.constant.JBNHS.qc_state_enum import QCState
 from ....common.models import Issue, Page, Volume
 from .schemas import (
     IssueSummary,

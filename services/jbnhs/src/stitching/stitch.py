@@ -266,8 +266,6 @@ def _render_pdf_to_path(
         )
         try:
             document = json.loads(revision_bytes.decode("utf-8"))
-            with open("./revision.json","wb") as f:
-                f.write(revision_bytes)
         except (UnicodeDecodeError, json.JSONDecodeError) as error:
             raise ValueError(
                 f"Approved revision for page {asset.page_number} is not valid UTF-8 JSON."
@@ -286,6 +284,12 @@ def _render_pdf_to_path(
                 raise ValueError(
                     f"Source scan for page {asset.page_number} has invalid dimensions."
                 )
+            revision_width, revision_height = _revision_dimensions(
+                document,
+                page_number=asset.page_number,
+            )
+            coordinate_scale_x = image_width / revision_width
+            coordinate_scale_y = image_height / revision_height
             scale = DEFAULT_PAGE_WIDTH_PT / image_width
             page_width_pt = image_width * scale
             page_height_pt = image_height * scale
@@ -304,6 +308,10 @@ def _render_pdf_to_path(
                 document["lines"],
                 image_width=image_width,
                 image_height=image_height,
+                revision_width=revision_width,
+                revision_height=revision_height,
+                coordinate_scale_x=coordinate_scale_x,
+                coordinate_scale_y=coordinate_scale_y,
                 scale=scale,
                 font_name=font_name,
                 page_number=asset.page_number,
@@ -320,6 +328,10 @@ def _draw_searchable_text(
     *,
     image_width: int,
     image_height: int,
+    revision_width: int,
+    revision_height: int,
+    coordinate_scale_x: float,
+    coordinate_scale_y: float,
     scale: float,
     font_name: str,
     page_number: int,
@@ -340,11 +352,16 @@ def _draw_searchable_text(
                 continue
             box = _validated_box(
                 word.get("b"),
-                image_width=image_width,
-                image_height=image_height,
+                image_width=revision_width,
+                image_height=revision_height,
                 label=f"Word {word_index} in line {line_index} on page {page_number}",
             )
-            x0, y0, x1, y1 = box
+            x0, y0, x1, y1 = (
+                box[0] * coordinate_scale_x,
+                box[1] * coordinate_scale_y,
+                box[2] * coordinate_scale_x,
+                box[3] * coordinate_scale_y,
+            )
             box_width = (x1 - x0) * scale
             box_height = (y1 - y0) * scale
             font_size = max(1.0, box_height * 0.8)
@@ -425,6 +442,29 @@ def _validated_box(
     ):
         raise ValueError(f"{label} bounding box is outside the source scan.")
     return x0, y0, x1, y1
+
+
+def _revision_dimensions(
+    document: dict[str, Any],
+    *,
+    page_number: int,
+) -> tuple[int, int]:
+    revision_width = document.get("width")
+    revision_height = document.get("height")
+    if (
+        not isinstance(revision_width, int)
+        or isinstance(revision_width, bool)
+        or not isinstance(revision_height, int)
+        or isinstance(revision_height, bool)
+        or revision_width <= 0
+        or revision_height <= 0
+    ):
+        raise ValueError(
+            f"Approved revision for page {page_number} must declare valid "
+            "positive integer width and height."
+        )
+
+    return revision_width, revision_height
 
 
 def _read_s3_object(s3_client: Any, *, bucket: str, key: str) -> bytes:

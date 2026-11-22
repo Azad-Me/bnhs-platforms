@@ -4,7 +4,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict
 
-from ....common.constant.qc_state_enum import QCState
+from ....common.constant.JBNHS.qc_state_enum import QCState
 
 
 class IssueSummary(BaseModel):

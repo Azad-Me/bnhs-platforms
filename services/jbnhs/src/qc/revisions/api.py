@@ -6,8 +6,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.common.cloud import CloudStorage
-from services.common.constant.access_level_enum import AccessLevel
-from services.common.constant.qc_state_enum import QCState
+from services.common.constant.JBNHS.access_level_enum import AccessLevel
+from services.common.constant.JBNHS.qc_state_enum import QCState
 from services.common.db.dependencies import get_db_session
 from services.common.models import User
 from services.common.responses import (

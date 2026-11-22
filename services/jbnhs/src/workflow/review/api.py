@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .....common.constant.access_level_enum import AccessLevel
+from .....common.constant.JBNHS.access_level_enum import AccessLevel
 from .....common.db.dependencies import get_db_session
 from .....common.models import User
 from .....common.responses import (
