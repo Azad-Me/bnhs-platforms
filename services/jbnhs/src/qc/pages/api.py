@@ -13,7 +13,7 @@ from .....common.models import User
 from .....common.responses import API_ERROR_RESPONSES, ApiExceptionRule, ApiResponse, handle_api_exceptions
 from .....user_management.router import get_current_user
 from .schemas import QCPageRead
-from .service import PageAssetFormatError, PageAssetUnavailableError, PageNotFoundError, get_qc_page
+from .service import PageAssetFormatError, PageAssetUnavailableError, PageNotFoundError, get_qc_page,PageNotClamedError
 
 
 router = APIRouter(
@@ -30,6 +30,8 @@ router = APIRouter(
         PageNotFoundError: ApiExceptionRule(404, lambda error: str(error)),
         PageAssetUnavailableError: ApiExceptionRule(502, lambda error: str(error)),
         PageAssetFormatError: ApiExceptionRule(502, lambda error: str(error)),
+        PageNotClamedError: ApiExceptionRule(401, lambda error: str(error)),
+
     }
 )
 async def read_qc_page(

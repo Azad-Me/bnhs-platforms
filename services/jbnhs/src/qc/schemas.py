@@ -56,7 +56,7 @@ class RevisionReviewEvent(BaseModel):
 
 
 class RevisionHistoryItem(BaseModel):
-    id: int | None
+    revision_id: int | None = None
     page_id: int
     based_on_revision_id: int | None
     saved_at: datetime | None

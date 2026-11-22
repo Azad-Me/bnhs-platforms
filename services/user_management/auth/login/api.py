@@ -18,7 +18,7 @@ from ...router import _LOGIN_ERROR_RULE
 
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/api", tags=["user management"])
+router = APIRouter( tags=["user management"])
 
 
 @router.post("/auth/login", response_model=ApiResponse[TokenResponse])

@@ -29,10 +29,10 @@ class S3Resource(CloudResource["BaseClient"]):
                 "S3 access requires boto3. Install it with `pip install boto3`."
             ) from exc
 
-        if not self.region_name or not self.aws_access_key_id or not self.aws_secret_access_key:
-            raise ValueError(
-                "AWS credentials are not configured"
-            )
+        # if not self.region_name or not self.aws_access_key_id or not self.aws_secret_access_key:
+        #     raise ValueError(
+        #         "AWS credentials are not configured"
+        #     )
 
         client_options = {
             "region_name": self.region_name,

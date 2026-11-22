@@ -7,7 +7,6 @@ from ...router import get_current_user
 
 
 router = APIRouter(
-    prefix="/api",
     tags=["user management"],
     responses=API_ERROR_RESPONSES,
     dependencies=[Depends(get_current_user)],

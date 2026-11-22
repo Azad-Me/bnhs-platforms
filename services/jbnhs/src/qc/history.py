@@ -75,7 +75,7 @@ async def list_page_revisions(
                     )
                 ),
             )
-            .order_by(Review.reviewed_at, Review.id)
+            .order_by(Review.reviewed_at.desc(), Review.id)
         )
         for review in reviews:
             review_events_by_revision.setdefault(review.revision_id, []).append(
@@ -104,7 +104,7 @@ async def list_page_revisions(
         )
     result.extend(
         RevisionHistoryItem(
-            id=revision.id,
+            revision_id=revision.id,
             page_id=revision.page_id,
             based_on_revision_id=revision.based_on_revision_id,
             saved_at=revision.saved_at,

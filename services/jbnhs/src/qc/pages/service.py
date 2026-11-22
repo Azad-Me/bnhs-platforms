@@ -3,6 +3,7 @@
 from ..service import (
     PageAssetFormatError,
     PageAssetUnavailableError,
+    PageNotClamedError,
     PageNotFoundError,
     get_qc_page,
 )

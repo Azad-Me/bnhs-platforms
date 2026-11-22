@@ -20,7 +20,6 @@ from ..router import require_admin
 
 
 router = APIRouter(
-    prefix="/api",
     tags=["user management"],
     responses=API_ERROR_RESPONSES,
     dependencies=[Depends(require_admin)],

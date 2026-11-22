@@ -23,27 +23,6 @@ SCAN_URL_TTL_SECONDS = 300
 REVISION_CLAIM_TTL = timedelta(minutes=30)
 
 
-async def get_page_volume_and_issue(
-    page: Page,
-) -> tuple[Volume, Issue]:
-    """
-        ocr/tesseract/V1/i1/p0001.json
-    """
-    ocr_s3_key = page.ocr_s3_key
-    if not ocr_s3_key:
-        raise PageNotFoundError("OCR s3 Key not found")
-    
-    page_source = ocr_s3_key.split("tesseract/")[-1]
-    source = [part for part in page_source.split("/") if part]
-    vol = source[0] if len(source) > 0 else "unknown"
-    issue = source[1] if len(source) > 1 else "unknown"
-    page_key = source[2] if len(source) > 2 else (source[-1] if source else "unknown")
-
-    return vol, issue, page_key
-
-
-
-
 class PageNotFoundError(LookupError):
     pass
 
@@ -67,6 +46,28 @@ class RevisionClaimRequiredError(ValueError):
 class RevisionNotEditableError(ValueError):
     pass
 
+class PageNotClamedError(ValueError):
+    pass
+
+
+
+async def get_page_volume_and_issue(
+    page: Page,
+) -> tuple[Volume, Issue]:
+    """
+        ocr/tesseract/V1/i1/p0001.json
+    """
+    ocr_s3_key = page.ocr_s3_key
+    if not ocr_s3_key:
+        raise PageNotFoundError("OCR s3 Key not found")
+    
+    page_source = ocr_s3_key.split("tesseract/")[-1]
+    source = [part for part in page_source.split("/") if part]
+    vol = source[0] if len(source) > 0 else "unknown"
+    issue = source[1] if len(source) > 1 else "unknown"
+    page_key = source[2] if len(source) > 2 else (source[-1] if source else "unknown")
+
+    return vol, issue, page_key
 
 async def get_qc_page(
     session: AsyncSession,
@@ -82,6 +83,8 @@ async def get_qc_page(
         raise PageNotFoundError("Page not found.")
 
     claim_state = await _get_claim_state(session, page.id, user_id)
+    if not claim_state.claimed_by_me:
+        raise PageNotClamedError("Page is not claimed by you!")
 
     revision_query = select(Revision).where(Revision.page_id == page.id)
     if revision_owner_id is not None:
@@ -294,7 +297,7 @@ async def _get_claim_state(
     )
     active = next(iter(result), None)
     return PageClaimState(
-        is_claimed=active is not None,
+        is_claimed= active is not None,
         claimed_by_me=active is not None and active.user_id == user_id,
         lock_expires_at=active.lock_expires_at if active is not None else None,
     )
