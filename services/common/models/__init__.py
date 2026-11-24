@@ -1,19 +1,21 @@
 """Database models package."""
 
-from .approved_page import ApprovedPage
-from .assignment import Assignment
-from .flag import Flag
-from .issue import Issue
-from .page import Page
-from .role import Role
-from .review import Review
-from .revision import Revision
-from .user import User
-from .volume import Volume
+from .JBNHS.approved_page import ApprovedPage
+from .JBNHS.assignment import Assignment
+from .JBNHS.entities_model import Entity
+from .JBNHS.flag import Flag
+from .JBNHS.issue import Issue
+from .JBNHS.page import Page
+from .JBNHS.role import Role
+from .JBNHS.review import Review
+from .JBNHS.revision import Revision
+from .JBNHS.user import User
+from .JBNHS.volume import Volume
 
 __all__ = [
     "ApprovedPage",
     "Assignment",
+    "Entity",
     "Flag",
     "Issue",
     "Page",
