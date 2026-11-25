@@ -29,7 +29,7 @@ router = APIRouter(
     dependencies=[
         Depends(
             require_role(
-                AccessLevel.QC_USER, AccessLevel.PUBLISHER, AccessLevel.ADMIN
+                AccessLevel.PUBLISHER, AccessLevel.ADMIN
             )
         )
     ],
