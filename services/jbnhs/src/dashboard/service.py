@@ -11,7 +11,7 @@ from ....common.constant import (
     AssignmentStatus,
 )
 
-from ....common.constant.qc_state_enum import QCState
+from ....common.constant.JBNHS.qc_state_enum import QCState
 
 from ....common.models import (
     Issue,

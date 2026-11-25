@@ -131,4 +131,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    "python -m services.jbnhs.src.stitching.stitch_page 10051 --output .\approved-page-75-10051.pdf --text-mode visible"
     main()

@@ -10,7 +10,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ...common.constant.qc_state_enum import QCState
+from ...common.constant.JBNHS.qc_state_enum import QCState
 from ...common.db.pool import DataBaseConnectionPool
 from ...common.models import Issue, Page, Volume
 

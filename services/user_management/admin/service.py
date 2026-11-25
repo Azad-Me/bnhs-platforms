@@ -4,7 +4,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ...common.constant.access_level_enum import AccessLevel
+from ...common.constant.JBNHS.access_level_enum import AccessLevel
 from ...common.models import Role, User
 from .role_service import RoleService
 from .schemas import UserCreate, UserUpdate

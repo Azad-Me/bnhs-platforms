@@ -15,7 +15,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from ..db.base import Base
+from ...db.base import Base
 
 if TYPE_CHECKING:
     from .approved_page import ApprovedPage

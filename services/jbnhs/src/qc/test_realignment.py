@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from ....common.constant.qc_state_enum import QCState
+from ....common.constant.JBNHS.qc_state_enum import QCState
 from .realignment import (
     RevisionDocumentError,
     normalize_ocr_document,
