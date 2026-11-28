@@ -35,7 +35,7 @@ async def entities_list(
     return await get_entities_list(session, page_id)
 
 @router.post(
-    "/api/pages/{page_id}/names",
+    "/pages/{page_id}/entities",
     response_model=ApiResponse[EntityResponse]
 )
 @handle_api_exceptions(
