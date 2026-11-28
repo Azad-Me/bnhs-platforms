@@ -1,7 +1,7 @@
 from enum import Enum
+from services.common import InvalidEnumException
 
-
-class Entities(str, Enum):
+class EntitiesEnum(str, Enum):
     SPECIES = "SPECIES"
     PERSON = "PERSON"
     TITLE_AUTHOR_DATE = "TITLE/AUTHOR/DATE"
@@ -12,3 +12,11 @@ class Entities(str, Enum):
     @classmethod
     def get_entity_list(cls):
         return [i.label for i in cls]
+
+    @classmethod
+    def from_label(cls,label):
+        for item in cls:
+            if item.label == label:
+                return item
+
+        raise InvalidEnumException(f"Invalid value: {label} for EntitiesEnum")
