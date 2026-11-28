@@ -2,6 +2,10 @@
 class PageNotFoundError(LookupError):
     pass
 
+class NoEntityList(LookupError):
+    pass
+
+
 
 class PageAssetUnavailableError(RuntimeError):
     pass
