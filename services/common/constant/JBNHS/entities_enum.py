@@ -1,5 +1,5 @@
 from enum import Enum
-from common import InvalidEnumException
+from services.common import InvalidEnumException
 
 class EntitiesEnum(str, Enum):
     SPECIES = "SPECIES"

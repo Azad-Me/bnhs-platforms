@@ -9,9 +9,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from services.common import DataBaseConnectionPool
 from services.common.db.dependencies import get_db_session
 from services.common.db.config import DatabaseSettings
-from services.common import params
+from services.common import params, limiter
 from services.common.responses import register_api_exception_handlers
 from services.jbnhs import router as jbnhs_router
+from services.common.security.headers import install_security_headers
 from services.user_management import router as user_management_router
 from services.user_management.security import load_auth_settings
 
@@ -63,7 +64,9 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
+install_security_headers(app)
 
+app.state.limiter = limiter
 app.include_router(user_management_router)
 app.include_router(jbnhs_router)
 
