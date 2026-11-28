@@ -10,7 +10,7 @@ from ...db.base import Base
 
 if TYPE_CHECKING:
     from .revision import Revision
-    from .user import User
+    from ..user import User
 
 
 class Review(Base):

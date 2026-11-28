@@ -15,14 +15,14 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from ...db.base import Base
+from ..db.base import Base
 
 if TYPE_CHECKING:
-    from .approved_page import ApprovedPage
-    from .assignment import Assignment
-    from .flag import Flag
-    from .review import Review
-    from .revision import Revision
+    from .JBNHS.approved_page import ApprovedPage
+    from .JBNHS.assignment import Assignment
+    from .JBNHS.flag import Flag
+    from .JBNHS.review import Review
+    from .JBNHS.revision import Revision
 
 
 class User(Base):

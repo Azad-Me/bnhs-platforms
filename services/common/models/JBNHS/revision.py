@@ -19,7 +19,7 @@ from ...db.base import Base
 if TYPE_CHECKING:
     from .page import Page
     from .review import Review
-    from .user import User
+    from ..user import User
 
 
 class Revision(Base):

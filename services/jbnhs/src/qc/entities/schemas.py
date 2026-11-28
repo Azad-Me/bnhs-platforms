@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from common.constant import EntitiesEnum
+from services.common.constant import EntitiesEnum
 
 class EntityResponse(BaseModel):
     entity_id: int

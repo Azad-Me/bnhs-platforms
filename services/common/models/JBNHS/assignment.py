@@ -10,7 +10,7 @@ from ...db.base import Base
 
 if TYPE_CHECKING:
     from .page import Page
-    from .user import User
+    from ..user import User
 
 
 class Assignment(Base):

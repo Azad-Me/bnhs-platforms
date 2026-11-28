@@ -4,12 +4,15 @@ from services.common.models import Entity
 from .schemas import EntityResponse, EntityRequestPayload
 from services.common.models import Page
 from services.common import PageNotFoundError
-from services.common.constant import EntitiesEnum
+from services.common.constant import EntitiesEnum, ReviewDecision
 
 
 async def get_entities_list(session: AsyncSession, page_id: int):
     entities_list = await session.scalar(
-        select(Entity).where(Entity.page_id == page_id)
+        select(Entity).where(
+            Entity.page_id == page_id,
+            Entity.status == ReviewDecision.SUBMITTED.label
+        )
     )
 
     return [EntityResponse.model_validate(ent) for ent in entities_list]

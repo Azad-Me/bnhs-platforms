@@ -9,7 +9,7 @@ from .JBNHS.page import Page
 from .JBNHS.role import Role
 from .JBNHS.review import Review
 from .JBNHS.revision import Revision
-from .JBNHS.user import User
+from .user import User
 from .JBNHS.volume import Volume
 
 __all__ = [
