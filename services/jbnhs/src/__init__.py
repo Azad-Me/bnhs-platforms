@@ -1,3 +1,2 @@
 """JBNHS application modules."""
 
-

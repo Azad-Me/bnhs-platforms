@@ -36,6 +36,7 @@ class QCPageRead(BaseModel):
 class SaveRevisionRequest(BaseModel):
     base_revision_id: int | None
     document: dict[str, Any]
+    submit_for_review: bool | None = False
 
 
 class PageRevisionRead(BaseModel):
@@ -45,6 +46,7 @@ class PageRevisionRead(BaseModel):
     saved_at: datetime
     document: dict[str, Any]
     realignment_warnings: list[str] = Field(default_factory=list)
+    review_submitted : bool| None = False
 
 
 class RevisionReviewEvent(BaseModel):

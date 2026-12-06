@@ -42,6 +42,7 @@ from .service import (
     save_page_revision,
 )
 
+from services.jbnhs.src.workflow import submit_page_for_review
 
 router = APIRouter(
     prefix="/api",
@@ -100,6 +101,9 @@ async def create_page_revision(
             s3_client=s3_resource.client,
             bucket=os.environ.get("S3_BUCKET", "bnhs-jbnhs-archive"),
         )
+        if request.submit_for_review:
+            await submit_page_for_review(session, page_id=page_id, user=user)
+            result.review_submitted = True
         return ApiResponse.success(result)
     finally:
         s3_resource.close()

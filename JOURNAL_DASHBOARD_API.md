@@ -235,15 +235,18 @@ The response contains the new `id`, `based_on_revision_id`, complete
 realigned `document`, and `realignment_warnings`. Existing word boxes are
 copied from the base revision, regardless of client-supplied coordinates.
 Existing words with empty text and an empty box are stored as deletion
-tombstones so their IDs are never reused. New words must have a fresh `wN` ID,
-non-empty text, and empty box; their box is estimated from neighboring word
-geometry and the line box. The save requires an active QC claim and
+tombstones so their IDs are never reused. New words must have a fresh `wN` ID
+and non-empty text. A valid supplied page-coordinate box is preserved; an empty
+box is estimated from neighboring word geometry and the line box. The save requires an active QC claim and
 `in_progress` page state, rejects stale base IDs with `409`, and extends the
 claim lease. Line insertion, line deletion, word insertion, and word deletion
 are fully supported; line insertion estimates line boxes from neighboring lines
 (or uses supplied valid boxes) and realigns added words within the line. Line
-deletion allows omitted lines or explicit line deletion tombstones, and word
-deletion allows omitted words or explicit word deletion tombstones (`t: "", b: []`).
+deletion allows omitted lines or explicit line deletion tombstones. A deleted
+line remains in the saved document with its original line ID, an empty line box,
+and each original word ID retained as a word tombstone (`t: "", b: []`). Word
+deletion allows omitted words or explicit word deletion tombstones with the same
+empty text and box marker.
 
 ## Text editing and realignment implementation steps
 
@@ -261,8 +264,9 @@ do not save only a flattened `corrected_text` string.
    saved revisions; add baseline versioning or explicit reconciliation first.
 2. **Define the edit payload.** The frontend sends the base revision ID and
    edited line/word data. Unchanged words retain their IDs and boxes. A newly
-   added word gets the next unused line-local ID and an empty box; its array
-   position states where it belongs. A deleted word and deleted line retain
+   added word gets the next unused line-local ID; its array position states
+   where it belongs. It can supply a box or leave the box empty for estimation.
+   A deleted word and deleted line retain
    their IDs in the incoming edit with an explicit empty-result marker (for
    example, empty text and no box). Finalize the marker's exact JSON shape in
    the save API contract. Treat empty results as edit instructions, not as

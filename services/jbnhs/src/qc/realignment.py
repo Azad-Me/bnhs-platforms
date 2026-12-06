@@ -201,6 +201,15 @@ def realign_revision_document(
             )
         )
         if is_tombstone:
+            if line_id in base_lines:
+                base_line = base_lines[line_id]
+                tombstone = dict(base_line)
+                tombstone["b"] = []
+                tombstone["words"] = [
+                    {"id": word["id"], "t": "", "b": []}
+                    for word in base_line["words"]
+                ]
+                output_lines.append(tombstone)
             continue
 
         if line_id in base_lines:
@@ -287,9 +296,13 @@ def realign_revision_document(
 
                 word_box = word.get("b", [])
                 _validate_box(word_box, f"New word {word_id} in line {line_id}")
-                if word_box != []:
-                    raise RevisionDocumentError(
-                        f"New word {word_id} must have an empty box for realignment."
+                valid_word_box = _valid_box(word_box)
+                if valid_word_box is not None:
+                    _validate_page_bounds(
+                        valid_word_box,
+                        width=page_width,
+                        height=page_height,
+                        label=f"New word {word_id} in line {line_id}",
                     )
                 number = _word_number(word_id)
                 if number is None or number <= max_base_id:
@@ -304,7 +317,11 @@ def realign_revision_document(
                     )
                 new_word = {key: value for key, value in word.items() if key != "c"}
                 new_word["id"] = word_id
-                new_word["b"] = []
+                new_word["b"] = (
+                    [round(coordinate) for coordinate in valid_word_box]
+                    if valid_word_box is not None
+                    else []
+                )
                 additions.append(new_word)
                 output_words.append(new_word)
 
@@ -417,9 +434,13 @@ def realign_revision_document(
                     )
                 word_box = word.get("b", [])
                 _validate_box(word_box, f"New word {word_id} in line {line_id}")
-                if word_box != []:
-                    raise RevisionDocumentError(
-                        f"New word {word_id} must have an empty box for realignment."
+                valid_word_box = _valid_box(word_box)
+                if valid_word_box is not None:
+                    _validate_page_bounds(
+                        valid_word_box,
+                        width=page_width,
+                        height=page_height,
+                        label=f"New word {word_id} in line {line_id}",
                     )
                 if not text.strip():
                     raise RevisionDocumentError(
@@ -428,7 +449,11 @@ def realign_revision_document(
                     )
                 new_word = {key: value for key, value in word.items() if key != "c"}
                 new_word["id"] = word_id
-                new_word["b"] = []
+                new_word["b"] = (
+                    [round(coordinate) for coordinate in valid_word_box]
+                    if valid_word_box is not None
+                    else []
+                )
                 additions.append(new_word)
                 output_words.append(new_word)
 
@@ -450,6 +475,18 @@ def realign_revision_document(
                 warnings=warnings,
             )
             output_lines.append(new_line_entry)
+
+    submitted_line_ids = {line["id"] for line in normalized_submitted_lines}
+    for base_line in base["lines"]:
+        if base_line["id"] in submitted_line_ids:
+            continue
+        tombstone = dict(base_line)
+        tombstone["b"] = []
+        tombstone["words"] = [
+            {"id": word["id"], "t": "", "b": []}
+            for word in base_line["words"]
+        ]
+        output_lines.append(tombstone)
 
     output["lines"] = output_lines
     return output, warnings
@@ -605,6 +642,8 @@ def _assign_added_word_boxes(
 
     for index, word in enumerate(words):
         if not any(word is added for added in additions):
+            continue
+        if _valid_box(word.get("b")) is not None:
             continue
         previous = next(
             (

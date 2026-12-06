@@ -50,7 +50,7 @@ async def add_names(
     session: AsyncSession = Depends(get_db_session),
     user: User = Depends(get_current_user),
 ):
-    await add_entities(page_id, session, entity_payload, user)
+    await add_entities(session, page_id, entity_payload, user)
 
 
 @router.post(

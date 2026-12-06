@@ -19,8 +19,8 @@ class Entity(Base):
     created_by: Mapped[str] = mapped_column(
         BigInteger, ForeignKey("users.id"),  nullable=False
     )
-    reviewer_id: Mapped[str] = mapped_column(
-        BigInteger, ForeignKey("users.id"),  nullable=False
+    reviewer_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("users.id"), nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
