@@ -60,12 +60,12 @@ def upgrade() -> None:
         """
     )
     op.execute(
-            "ALTER TABLE pages "
-            "ADD CONSTRAINT pages_status_qc_state_check "
-            "CHECK (status IN "
-            "('not_statrted', 'in_progress', 'in_review', 'needs_changes', 'completed')) "
-            "NOT VALID"
-        )
+        "ALTER TABLE pages "
+        "ADD CONSTRAINT pages_status_qc_state_check "
+        "CHECK (status IN "
+        "('not_started', 'in_progress', 'in_review', 'needs_changes', 'completed')) "
+        "NOT VALID"
+    )
     
     op.execute(
         "ALTER TABLE pages "
