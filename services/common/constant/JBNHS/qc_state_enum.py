@@ -2,7 +2,7 @@ from enum import Enum
 
 
 class QCState(str, Enum):
-    UNVERIFIED = "not_statrted"
+    UNVERIFIED = "not_started"
     IN_PROGRESS = "in_progress"
     IN_REVIEW = "in_review"
     NEEDS_CHANGES = "needs_changes"
