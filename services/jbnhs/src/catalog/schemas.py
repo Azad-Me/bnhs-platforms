@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
-
+from pydantic import BaseModel, ConfigDict, Field
 from ....common.constant.JBNHS.qc_state_enum import QCState
+from ....common.constant.JBNHS.assignment_status_enum import AssignmentStatus
 
 
 class IssueSummary(BaseModel):
@@ -34,11 +34,15 @@ class VolumeWithIssues(BaseModel):
 class PageRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: int
+    id: int 
     issue_id: int
     page_number: int
     status: QCState
+    claim_status: AssignmentStatus | None = None
+    # claim_lock_expires_at: datetime | None = None
+    # claimed_by_user_id: int | None = None
+    # claimed_by_name: str | None = None
     # is_check_page: bool
     # current_approved_revision_id: int | None
-    created_at: datetime
-    updated_at: datetime
+    # created_at: datetime
+    # updated_at: datetime

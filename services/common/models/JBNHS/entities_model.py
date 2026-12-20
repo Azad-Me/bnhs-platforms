@@ -1,4 +1,4 @@
-from sqlalchemy import Integer, Text, DateTime, func, BigInteger, ForeignKey
+from sqlalchemy import Integer, Text, DateTime, func, BigInteger, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 from datetime import datetime
 from ...db.base import Base
@@ -28,3 +28,4 @@ class Entity(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+    word_address: Mapped[str] = mapped_column(String, nullable=False)

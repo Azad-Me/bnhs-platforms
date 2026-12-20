@@ -5,7 +5,7 @@ Revises: 2be05642d1e0
 Create Date: 2026-12-07
 """
 from typing import Sequence, Union
-
+from sqlalchemy import Column, String
 from alembic import op
 
 
@@ -17,11 +17,15 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     op.alter_column("entities", "reviewer_id", nullable=True)
-    op.add_column("entities","page_address",nullable=False)
+    op.add_column("entities",Column("word_address", String(), nullable=True))
+    op.add_column("pages",Column("entities_status", String(), nullable=True)) 
+
 
 
 
 def downgrade() -> None:
     op.alter_column("entities", "reviewer_id", nullable=False)
-    op.drop_column("entities","page_address",nullable=False)
+    op.drop_column("entities","word_address")
+    op.drop_column("pages","entities_status") 
+
 

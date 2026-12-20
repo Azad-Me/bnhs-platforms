@@ -11,9 +11,10 @@ in `services/common/models/`.
 - `GET /api/volumes/{volume_id}/issues` returns issues for one volume, with
   their page counts.
 - `GET /api/volumes/{volume_id}/issues/{issue_id}/pages` returns pages for an
-  issue only when it belongs to the requested volume.
+  issue only when it belongs to the requested volume, including each page's
+  latest claim status, lock expiry, and claimant user ID/name.
 - `GET /api/issues/{issue_id}/pages` returns the issue's pages ordered by page
-  number. A nonexistent issue returns `404`.
+  number with the same latest claim details. A nonexistent issue returns `404`.
 - `GET /api/pages/{page_id}/revisions` returns the role-scoped page history,
   including the OCR import baseline when available. QC users see their own
   revisions; Admins and Publishers see the common history.

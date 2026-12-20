@@ -33,3 +33,6 @@ class PageNotClamedError(ValueError):
 class InvalidEnumException(Exception):
     """Invalid enum exception"""
     pass
+
+class PageClaimNotFound(Exception):
+    pass

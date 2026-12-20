@@ -4,7 +4,7 @@ from services.common.models import Entity, Issue
 from .schemas import EntityResponse, EntityRequestPayload
 from services.common.models import Page, User
 from services.common import PageNotFoundError, NoEntityList
-from services.common.constant import ReviewDecision
+from services.common.constant import ReviewDecision, QCState
 from .schemas import ReviewDecisionRequest
 from ..service import _read_json_object
 from services.common.cloud import CloudStorage
@@ -12,18 +12,27 @@ import os
 
 
 async def get_entities_list(session: AsyncSession, page_id: int):
-    entities_list = await session.scalar(
+    result = await session.scalars(
         select(Entity).where(
             Entity.page_id == page_id,
-            Entity.status.in_(
-                ReviewDecision.SUBMITTED.label, ReviewDecision.APPROVED.label
-            ),
         )
     )
+    entities_list = result.all()
+
     if not entities_list:
         raise NoEntityList("No entity names for the given page")
-    return [EntityResponse.model_validate(ent) for ent in entities_list]
 
+    entities_data =  [
+        EntityResponse.model_validate(ent, from_attributes=True).model_dump()
+        for ent in entities_list
+    ]
+
+    en_analytics = {}
+    for en in entities_data:
+        en_analytics.setdefault(f"{en.get('entity_value').strip()}:{en.get('page_id')}",[en])
+
+
+    return en_analytics
 
 async def add_entities(
     session: AsyncSession,
@@ -57,7 +66,7 @@ async def add_entities(
         entity.status = ReviewDecision.SUBMITTED.label
         entity.reviewer_id = None
         entity.updated_at = func.now()
-        return
+        return entity
 
     entity = Entity(
         **values,
@@ -71,7 +80,7 @@ async def add_entities(
     session.add(entity)
 
     await session.flush()
-    return
+    return entity
 
 
 async def entities_in_whole_issue(
@@ -136,3 +145,11 @@ async def entity_review(
         .where(Entity.entity_id == entity_id)
         .values(status=ReviewDecisionRequest.decision, reviewer_id=User.id)
     )
+
+async def submit_entities_status(session:AsyncSession ,page_id:int):
+    stmt = update(Page).where(
+        Page.id == page_id
+    ).values(
+        entity_status = QCState.IN_REVIEW.label
+    )
+    await session.execute(stmt)

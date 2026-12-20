@@ -77,7 +77,7 @@ class ApiErrorDetail(BaseModel):
 class ApiResponse(BaseModel, Generic[ResponseData]):
     code: int
     message: str
-    data: ResponseData
+    data: ResponseData = None
 
     @classmethod
     def success(cls, data: ResponseData) -> ApiResponse[ResponseData]:

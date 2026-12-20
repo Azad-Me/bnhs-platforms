@@ -10,7 +10,9 @@ from ....common.responses import (
     ApiResponse,
     handle_api_exceptions,
 )
+from logging import Logger
 from ....user_management.router import get_current_user
+from services.common.models import User
 from .schemas import IssueSummary, PageRead, VolumeWithIssues
 from .service import (
     CatalogResourceNotFoundError,
@@ -20,6 +22,7 @@ from .service import (
     list_volumes_with_issues as get_volumes_with_issues,
 )
 
+logger = Logger(name= __name__)
 
 router = APIRouter(
     prefix="/api",
@@ -99,10 +102,13 @@ async def list_volume_issue_pages(
     volume_id: int,
     issue_id: int,
     session: AsyncSession = Depends(get_db_session),
+    user: User = Depends(get_current_user),
 ) -> ApiResponse[list[PageRead]]:
+    print(f"user id, {user.id}")
     pages = await get_volume_issue_pages(
         session,
         volume_id,
         issue_id,
+        user
     )
     return ApiResponse.success(pages)

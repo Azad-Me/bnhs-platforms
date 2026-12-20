@@ -63,7 +63,7 @@ def upgrade() -> None:
         "ALTER TABLE pages "
         "ADD CONSTRAINT pages_status_qc_state_check "
         "CHECK (status IN "
-        "('not_started', 'in_progress', 'in_review', 'needs_changes', 'completed')) "
+        "('not_started', 'in_progress', 'ready_for_review', 'needs_changes', 'completed')) "
         "NOT VALID"
     )
     

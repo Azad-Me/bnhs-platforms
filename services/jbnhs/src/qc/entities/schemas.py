@@ -11,8 +11,8 @@ class EntityResponse(BaseModel):
     omeka_tag: str | None = ""
     omeka_text: str
     status: str
-    revision_text: str
-    count_on_page: str = 0
+    revision_text: None|str = ""
+    count_on_page: None|str = 0
 
 
 class ReviewDecisionRequest(BaseModel):
