@@ -69,7 +69,7 @@ class Page(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
-    entity_status: Mapped[str] = mapped_column(
+    entities_status: Mapped[str] = mapped_column(
         String, nullable=True
     )
 

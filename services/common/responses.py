@@ -80,7 +80,7 @@ class ApiResponse(BaseModel, Generic[ResponseData]):
     data: ResponseData = None
 
     @classmethod
-    def success(cls, data: ResponseData) -> ApiResponse[ResponseData]:
+    def success(cls, data: ResponseData = None) -> ApiResponse[ResponseData]:
         return cls(code=1, message="Success", data=data)
 
 

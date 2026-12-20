@@ -150,6 +150,6 @@ async def submit_entities_status(session:AsyncSession ,page_id:int):
     stmt = update(Page).where(
         Page.id == page_id
     ).values(
-        entity_status = QCState.IN_REVIEW.label
+        entities_status = QCState.IN_REVIEW.label
     )
     await session.execute(stmt)

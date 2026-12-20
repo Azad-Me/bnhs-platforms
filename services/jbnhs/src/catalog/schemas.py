@@ -39,6 +39,7 @@ class PageRead(BaseModel):
     page_number: int
     status: QCState
     claim_status: AssignmentStatus | None = None
+    entities_status: QCState|None = None
     # claim_lock_expires_at: datetime | None = None
     # claimed_by_user_id: int | None = None
     # claimed_by_name: str | None = None

@@ -14,7 +14,8 @@ async def check_valid_assignment(session: AsyncSession, page_id, user_id) -> lis
         Assignment.user_id == user_id,
     )
 
-    data = await session.execute(stmt).scalars().all()
+    data = await session.execute(stmt)
+    data = data.scalars().all()
     if not data:
         raise PageClaimNotFound("Page must be claimed first!!")
 

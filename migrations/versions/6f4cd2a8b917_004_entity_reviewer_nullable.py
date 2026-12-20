@@ -19,12 +19,13 @@ def upgrade() -> None:
     op.alter_column("entities", "reviewer_id", nullable=True)
     op.add_column("entities",Column("word_address", String(), nullable=True))
     op.add_column("pages",Column("entities_status", String(), nullable=True)) 
+    op.drop_constraint("pages_status_qc_state_check",table_name="pages")
 
 
 
 
 def downgrade() -> None:
-    op.alter_column("entities", "reviewer_id", nullable=False)
+    # op.alter_column("entities", "reviewer_id", nullable=False)
     op.drop_column("entities","word_address")
     op.drop_column("pages","entities_status") 
 
